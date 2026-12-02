@@ -16,7 +16,16 @@ _HEADING_LEVELS = ("h1", "h2", "h3", "h4")
 # them. The wider alternatives are safe because the block is read line by
 # line further down: a line without a date yields nothing, and one saying
 # the location is open yields adjusted hours rather than a closure.
-_CLOSING_DAYS_HEADINGS = ("sluitingsda", "gesloten dagen", "feestdagen")
+_CLOSING_DAYS_HEADINGS = (
+    "sluitingsda",
+    "gesloten dagen",
+    "feestdagen",
+    # Dec 2026: Cure moved "Afwijkende openingstijden" out of the closing
+    # days into a heading of its own, with one dated line per day.
+    "afwijkende",
+    "aangepaste openingstijd",
+    "gewijzigde openingstijd",
+)
 
 # How an active notice announces itself. Cure varies the punctuation
 # behind it ("Let op!", "Let op:", "Let op,"), so only the words count.
