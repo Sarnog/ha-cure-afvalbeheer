@@ -359,6 +359,11 @@ def closing_days_blocks(soup: BeautifulSoup) -> list[tuple[str, list[str]]]:
         if not title.lower().startswith(_CLOSING_DAYS_HEADINGS):
             continue
 
+        # The site-wide news block is about every municipality at once and
+        # carries the archive; notices.heat_protocol_notice reads it.
+        if heading.find_parent(attrs={"data-block": "newsBlock"}) is not None:
+            continue
+
         lines: list[str] = []
 
         # _text_elements_after already keeps only the element that owns a

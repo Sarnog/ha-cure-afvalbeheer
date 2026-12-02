@@ -126,3 +126,16 @@ def test_dated_hours_under_an_unknown_heading_are_reported():
     warnings = CureParser(_page(_HOURS, block)).parse(_TODAY).warnings
 
     assert warnings == ["Bericht niet verwerkt: Tijdelijke openingstijden"]
+
+
+def test_a_news_heading_about_changed_hours_is_not_a_closing_day():
+    """The news block is site-wide and archived; never read as closing days."""
+
+    news = (
+        '<div data-block="newsBlock"><h2>Gewijzigde openingstijden</h2>'
+        "<p>Donderdag 17 december gesloten.</p></div>"
+    )
+
+    data = CureParser(_page(_HOURS, news)).parse(_TODAY)
+
+    assert [notice for notice in data.notices if notice.dates] == []
