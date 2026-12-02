@@ -121,5 +121,11 @@ class CureParser:
         return CureData(
             locations=locations,
             notices=notices,
-            warnings=[*found_location_warnings, *regular.warnings, *notice_warnings],
+            # The same problem can turn up in more than one place on the
+            # page; the notification lists it once, in order of finding.
+            warnings=list(
+                dict.fromkeys(
+                    [*found_location_warnings, *regular.warnings, *notice_warnings]
+                )
+            ),
         )

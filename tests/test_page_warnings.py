@@ -45,11 +45,12 @@ def _page(*blocks: str, addresses: str = _ADDRESSES) -> str:
         "milieustraat_eindhoven",
         "milieustraat_eindhoven_nieuwe_tijden",
         "milieustraat_eindhoven_heropening",
+        "milieustraat_eindhoven_december",
     ],
 )
 @pytest.mark.parametrize(
     "today",
-    [date(2026, 7, 14), date(2026, 11, 25), date(2026, 12, 20)],
+    [date(2026, 7, 14), date(2026, 11, 25), date(2026, 12, 2), date(2026, 12, 20)],
 )
 def test_the_real_page_raises_no_warnings(fixture, today):
     """A warning that is always there gets ignored; a normal page has none."""

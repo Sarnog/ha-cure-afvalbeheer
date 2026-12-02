@@ -16,7 +16,16 @@ _HEADING_LEVELS = ("h1", "h2", "h3", "h4")
 # them. The wider alternatives are safe because the block is read line by
 # line further down: a line without a date yields nothing, and one saying
 # the location is open yields adjusted hours rather than a closure.
-_CLOSING_DAYS_HEADINGS = ("sluitingsda", "gesloten dagen", "feestdagen")
+_CLOSING_DAYS_HEADINGS = (
+    "sluitingsda",
+    "gesloten dagen",
+    "feestdagen",
+    # Dec 2026: Cure moved "Afwijkende openingstijden" out of the closing
+    # days into a heading of its own, with one dated line per day.
+    "afwijkende",
+    "aangepaste openingstijd",
+    "gewijzigde openingstijd",
+)
 
 # How an active notice announces itself. Cure varies the punctuation
 # behind it ("Let op!", "Let op:", "Let op,"), so only the words count.
@@ -348,6 +357,11 @@ def closing_days_blocks(soup: BeautifulSoup) -> list[tuple[str, list[str]]]:
         title = _plain_text(heading)
 
         if not title.lower().startswith(_CLOSING_DAYS_HEADINGS):
+            continue
+
+        # The site-wide news block is about every municipality at once and
+        # carries the archive; notices.heat_protocol_notice reads it.
+        if heading.find_parent(attrs={"data-block": "newsBlock"}) is not None:
             continue
 
         lines: list[str] = []

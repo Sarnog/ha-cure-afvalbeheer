@@ -344,13 +344,24 @@ def _announcement_mismatches(
         for hours in announced:
             found = by_day.get(hours.day)
 
+            # "Zon & Feestdagen: Gesloten" is one line for both, read as
+            # the holidays entry. The sensors fall back on that entry for
+            # a Sunday (schedule.hours_for_date), so the check does too.
+            if found is None and hours.day is Weekday.SUNDAY:
+                found = by_day.get(Weekday.HOLIDAY)
+
             if found is not None and _same_hours(found, hours):
                 continue
 
-            warnings.append(
+            warning = (
                 f"Aankondiging vanaf {starts.strftime('%d-%m-%Y')} noemt "
                 f"{_DAY_NAMES_NL[hours.day]} {_describe(hours)}, maar de "
                 f"openingstijden zeggen {_describe(found)}"
             )
+
+            # The heading's summary and every location's own list say the
+            # same thing; one line in the notification is enough.
+            if warning not in warnings:
+                warnings.append(warning)
 
     return warnings

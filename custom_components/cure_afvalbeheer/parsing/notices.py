@@ -20,7 +20,7 @@ from .attention import (
     parse_closure_notice,
 )
 from .closing_days import parse_closing_days
-from .dates import mentions_date
+from .dates import announces_effective_date, mentions_date
 from .heat_protocol import heat_protocol_unreadable, parse_heat_protocol_notice
 from .locations import location_hint_for
 
@@ -55,7 +55,13 @@ def _unread_message(heading: str, lines: list[str]) -> bool:
         return False
 
     if _HOURS_ANNOUNCEMENT.search(heading):
-        flagged = _CLOSURE_WORDING.search(" ".join(lines)) is not None
+        # A body about a closure, or dated lines under a heading that
+        # itself gives no start date ("Afwijkende tijden": 17 december
+        # tot 15:00): neither is read as part of an announcement of hours.
+        flagged = _CLOSURE_WORDING.search(" ".join(lines)) is not None or (
+            not announces_effective_date(heading)
+            and any(mentions_date(line) for line in lines)
+        )
     else:
         flagged = mentions_deviation(heading)
 
