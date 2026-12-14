@@ -10,8 +10,9 @@ gewoon meeleveren in de integratie zelf — een externe pull request naar
 meer nodig. Home Assistant leest de afbeeldingen automatisch uit een
 `brand/`-map binnen de integratie (`custom_components/cure_afvalbeheer/brand/`)
 en geeft die voorrang boven de centrale brands-CDN. Er is geen aanpassing in
-`manifest.json` voor nodig; deze repository voldoet met
-`hacs.json`'s `"homeassistant": "2026.7.0"` ruim aan de vereiste minimumversie.
+`manifest.json` voor nodig. De integratie zelf werkt al vanaf Home Assistant
+2025.8 (`hacs.json`: `"homeassistant": "2025.8.0"`); op versies vóór 2026.3
+wordt het meegeleverde logo alleen niet getoond, verder werkt alles gewoon.
 
 De daadwerkelijke, actieve bestanden staan dus in
 `custom_components/cure_afvalbeheer/brand/`:
@@ -35,9 +36,10 @@ own brand logo inside the integration itself — an external pull request to
 longer needed. Home Assistant automatically reads the images from a
 `brand/` folder inside the integration
 (`custom_components/cure_afvalbeheer/brand/`) and gives it priority over the
-central brands CDN. No change to `manifest.json` is needed; this repository
-already comfortably meets the required minimum version via `hacs.json`'s
-`"homeassistant": "2026.7.0"`.
+central brands CDN. No change to `manifest.json` is needed. The integration itself works from Home Assistant
+2025.8 (`hacs.json`: `"homeassistant": "2025.8.0"`); on versions before
+2026.3 the bundled logo is simply not shown, everything else works as
+usual.
 
 The actual, active files therefore live in
 `custom_components/cure_afvalbeheer/brand/`:

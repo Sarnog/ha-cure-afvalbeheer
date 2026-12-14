@@ -11,7 +11,7 @@ Een custom Home Assistant integratie voor Cure Afvalbeheer.
 <table>
   <tr>
     <td>Integratie toevoegen:</td>
-    <td><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&amp;repository=ha-cure-afvalbeheer&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open je Home Assistant-installatie en open deze repository binnen de Home Assistant Community Store."></a></td>
+    <td><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&amp;repository=ha-cure-afvalbeheer&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open je Home Assistant-installatie en open deze repository in de Marketplace (of HACS)."></a></td>
   </tr>
   <tr>
     <td>Blueprint:</td>
@@ -19,8 +19,8 @@ Een custom Home Assistant integratie voor Cure Afvalbeheer.
   </tr>
 </table>
 
-De eerste knop voegt de repository als custom repository toe aan HACS, de
-tweede importeert de kant-en-klare blueprint — je hoeft geen URL's zelf over
+De eerste knop opent de repository in de Marketplace (Home Assistant 2026.11
+en nieuwer) of in HACS (oudere versies), de tweede importeert de kant-en-klare blueprint — je hoeft geen URL's zelf over
 te typen.
 
 ## Doel
@@ -113,12 +113,24 @@ wijzigingsgeschiedenis per versie.
 **Vereist:** Home Assistant **2025.8** of nieuwer. De opties-flow gebruikt
 `OptionsFlowWithReload`, dat sinds 2025.8 in Home Assistant zit.
 
-Via HACS:
+Via de Marketplace (Home Assistant 2026.11 en nieuwer):
+
+1. Ga naar **Instellingen > Marketplace** en kies **Add from link**. Koppel
+   GitHub als daarom gevraagd wordt.
+2. Voer `https://github.com/Sarnog/ha-cure-afvalbeheer` in en installeer de
+   integratie.
+3. Herstart Home Assistant.
+4. Voeg de integratie toe via Apparaten & Diensten en kies een gemeente.
+
+Via HACS (Home Assistant 2025.8 tot 2026.11):
 
 1. Voeg deze repository toe als Custom Repository.
 2. Installeer de integratie.
 3. Herstart Home Assistant.
 4. Voeg de integratie toe via Apparaten & Diensten en kies een gemeente.
+
+Bestaande HACS-installaties worden bij de update naar 2026.11 automatisch
+overgezet naar de Marketplace en blijven updates krijgen.
 
 ## Ondersteunde gemeentes
 
@@ -150,8 +162,8 @@ onderstaande voorbeelden gebruiken die van "Milieustraat Acht" in Eindhoven
 
 ### Voorbeeld: markdown-kaart
 
-Vereist de HACS-frontendkaart **[card-mod](https://github.com/thomasloven/lovelace-card-mod)**
-— HA's markdown-kaart filtert het `style`-attribuut uit HTML (sanitizer), dus
+Vereist de frontendkaart **[card-mod](https://github.com/thomasloven/lovelace-card-mod)**
+(te installeren via de Marketplace of HACS) — HA's markdown-kaart filtert het `style`-attribuut uit HTML (sanitizer), dus
 de opmaak (kop centreren, icoon-kleur/animatie) wordt hier via `card_mod`
 toegepast in plaats van inline.
 
@@ -402,7 +414,7 @@ Tikken op de link opent op een mobiele telefoon het OS-brede keuzemenu
 voor navigatie-apps (of direct de ingestelde standaard-app), met de route
 vanaf de huidige locatie van de gebruiker — dat gedrag regelt het
 besturingssysteem zelf bij een `maps/dir`-link, niet de integratie. Er is
-geen extra HACS-kaart voor nodig: de link staat gewoon in dezelfde
+geen extra frontendkaart voor nodig: de link staat gewoon in dezelfde
 markdown-kaart als de andere voorbeelden, zodat de Jinja-templating
 gegarandeerd werkt (in tegenstelling tot een `tap_action: url` met een
 getemplatete URL, wat standaard Lovelace-kaarten niet betrouwbaar
@@ -448,7 +460,7 @@ A custom Home Assistant integration for Cure Afvalbeheer.
 <table>
   <tr>
     <td>Add integration:</td>
-    <td><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&amp;repository=ha-cure-afvalbeheer&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open a repository inside the Home Assistant Community Store."></a></td>
+    <td><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&amp;repository=ha-cure-afvalbeheer&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open this repository in the Marketplace (or HACS)."></a></td>
   </tr>
   <tr>
     <td>Blueprint:</td>
@@ -456,8 +468,8 @@ A custom Home Assistant integration for Cure Afvalbeheer.
   </tr>
 </table>
 
-The first button adds the repository as a custom repository in HACS, the
-second imports the ready-made blueprint - no need to type any URLs in
+The first button opens the repository in the Marketplace (Home Assistant
+2026.11 and newer) or in HACS (older versions), the second imports the ready-made blueprint - no need to type any URLs in
 yourself.
 
 ## Purpose
@@ -548,12 +560,24 @@ per-version change history.
 **Requires:** Home Assistant **2025.8** or newer. The options flow uses
 `OptionsFlowWithReload`, which Home Assistant has shipped since 2025.8.
 
-Via HACS:
+Via the Marketplace (Home Assistant 2026.11 and newer):
+
+1. Go to **Settings > Marketplace** and choose **Add from link**. Connect
+   GitHub when asked.
+2. Enter `https://github.com/Sarnog/ha-cure-afvalbeheer` and install the
+   integration.
+3. Restart Home Assistant.
+4. Add the integration via Devices & Services and pick a municipality.
+
+Via HACS (Home Assistant 2025.8 up to 2026.11):
 
 1. Add this repository as a Custom Repository.
 2. Install the integration.
 3. Restart Home Assistant.
 4. Add the integration via Devices & Services and pick a municipality.
+
+Existing HACS installs are moved to the Marketplace automatically when
+updating to 2026.11 and keep receiving updates.
 
 ## Supported municipalities
 
@@ -587,8 +611,9 @@ below use those of "Milieustraat Acht" in Eindhoven
 
 ### Example: markdown card
 
-Requires the HACS frontend card
-**[card-mod](https://github.com/thomasloven/lovelace-card-mod)** — HA's
+Requires the frontend card
+**[card-mod](https://github.com/thomasloven/lovelace-card-mod)** (install it
+via the Marketplace or HACS) — HA's
 markdown card strips the `style` attribute from HTML (sanitizer), so the
 styling (centered heading, icon colour/animation) is applied here via
 `card_mod` instead of inline.
@@ -834,7 +859,7 @@ content: |
 Tapping the link on a mobile phone opens the OS-wide navigation app
 chooser (or the configured default app directly), with the route from the
 user's current location - the operating system handles that behaviour for
-a `maps/dir` link, not the integration. No extra HACS card is needed: the
+a `maps/dir` link, not the integration. No extra frontend card is needed: the
 link just lives in the same markdown card style as the other examples, so
 the Jinja templating is guaranteed to work (unlike a `tap_action: url`
 with a templated URL, which standard Lovelace cards don't reliably

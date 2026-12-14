@@ -16,10 +16,11 @@ van elke versie.
 
 ## Should have
 
-- **Opname in de HACS-standaardlijst** — PR
+- **Opname in de standaardlijst van de Marketplace (HACS)** — PR
   [hacs/default#9336](https://github.com/hacs/default/pull/9336) staat in de
-  reviewwachtrij, zodat de integratie in HACS vindbaar wordt zonder handmatige
-  "custom repository"-toevoeging.
+  reviewwachtrij, zodat de integratie in de Marketplace vindbaar wordt zonder
+  handmatige toevoeging via "Add from link" (of "custom repository" in HACS).
+  Ook na de overstap naar de Marketplace loopt opname nog via `hacs/default`.
 
 ## Could have
 
@@ -60,10 +61,12 @@ each version.
 
 ## Should have
 
-- **Inclusion in the HACS default store** — PR
+- **Inclusion in the Marketplace (HACS) default list** — PR
   [hacs/default#9336](https://github.com/hacs/default/pull/9336) is in the
-  review queue, so the integration becomes discoverable in HACS without a
-  manual "custom repository" add.
+  review queue, so the integration becomes discoverable in the Marketplace
+  without a manual "Add from link" (or "custom repository" in HACS). Even
+  after the move to the Marketplace, inclusion still goes through
+  `hacs/default`.
 
 ## Could have
 
